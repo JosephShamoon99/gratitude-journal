@@ -1,22 +1,21 @@
-const express = require('express') 
+const express = require('express')  
+const { getAllEntries, createEntry, getASingleEntry, deleteEntry, updateEntry} = require('../controllers/journalController')
 
 const router = express.Router()
 
-router.get('/', (req, res) => { 
-    res.json({mssg: 'welcome to the app'})
-})  
+//get all entries
+router.get('/', getAllEntries)  
 
-router.post('/', (req, res) => { 
-    res.json({mssg: 'entry added'})
-}) 
+//get a single entry 
+router.get('/:id', getASingleEntry)
 
-router.delete('/', (req, res) => { 
-    res.json({mssg: 'entry deleted'})
-}) 
+//create an entry 
+router.post('/', createEntry)
 
-router.put('/', (req, res) => { 
-    res.json({mssg: 'entry updated'})
-})
+//delete an entry 
+router.delete('/:id', deleteEntry) 
+
+router.patch('/:id', updateEntry)
 
 //exports contents of file to be used in server.js
 
