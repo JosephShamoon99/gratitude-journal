@@ -4,13 +4,13 @@ const { getAllEntries, createEntry, getASingleEntry, deleteEntry, updateEntry} =
 const router = express.Router()
 
 //get all entries
-router.get('/', getAllEntries)  
+router.get('/list', getAllEntries)  
 
 //get a single entry 
 router.get('/:id', getASingleEntry)
 
 //create an entry 
-router.post('/', createEntry)
+router.post('/entry', createEntry)
 
 //delete an entry 
 router.delete('/:id', deleteEntry) 
