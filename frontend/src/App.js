@@ -1,5 +1,6 @@
 import {BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Dashboard from './components/Dashboard';
+import Dashboard from './components/Dashboard'; 
+
 
 function App() {
   return (
@@ -7,7 +8,7 @@ function App() {
 
       <Routes> 
 
-        <Route exact path = "/" element ={<Dashboard />}></Route> 
+        <Route exact path = "/" element ={<Dashboard />}></Route>  
 
 
       </Routes>

@@ -1,7 +1,14 @@
 const express = require('express')  
 const { getAllEntries, createEntry, getASingleEntry, deleteEntry, updateEntry} = require('../controllers/journalController')
+const requireAuth = require('../middle/requireAuth')
 
-const router = express.Router()
+
+
+
+const router = express.Router() 
+
+// require auth for all workout routes
+router.use(requireAuth)
 
 //get all entries
 router.get('/list', getAllEntries)  
