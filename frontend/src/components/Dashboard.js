@@ -1,6 +1,6 @@
 import Write from "./Write"; 
 import { useJournalContext } from "../hooks/useJournalContext"; 
-
+import { useAuthContext } from "../hooks/useAuthContext"; 
 import { useEffect } from "react"; 
 import Read from "./Read";
 
@@ -8,7 +8,8 @@ import Read from "./Read";
 
 
 const Dashboard = () => {
-    const {entries, dispatch} = useJournalContext()  
+    const {entries, dispatch} = useJournalContext() 
+    const {user} = useAuthContext()  
 
 
    
@@ -16,17 +17,23 @@ const Dashboard = () => {
  
     useEffect(() => {
         const fetchEntries = async () => {
-          const response = await fetch('/list')
+          const response = await fetch('/list', { 
+            headers: {'Authorization': `Bearer ${user.token}`},
+          })
+          
           const json = await response.json()
+          
           if (response.ok) {
             dispatch({type: 'SET_ENTRIES', payload: json})
           }
         }
     
        
+        if (user) { 
           fetchEntries()
- 
-      }, [dispatch])
+        }
+      
+      }, [dispatch, user])
     
 
 

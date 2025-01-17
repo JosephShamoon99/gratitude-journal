@@ -4,7 +4,10 @@ const mongoose = require('mongoose')
 
 
 const getAllEntries = async (req, res) => { 
-    const entries = await journal.find({}).sort({createdAt: -1}) 
+    const user_id = req.user._id 
+
+    
+    const entries = await journal.find({user_id}).sort({createdAt: -1}) 
 
     res.status(200).json(entries)
 }  
@@ -17,8 +20,9 @@ const createEntry = async (req, res) => {
         return res.status(400).json({error:'please complete enetry'})
     } 
 
-    try { 
-        const entries = await journal.create({entry}) 
+    try {  
+        const user_id = req.user._id
+        const entries = await journal.create({entry, user_id}) 
         res.status(200).json(entries)
     } 
     catch(error) { 

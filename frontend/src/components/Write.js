@@ -1,16 +1,27 @@
 import { useState } from "react";  
 import { useJournalContext } from "../hooks/useJournalContext";
+import { useAuthContext } from "../hooks/useAuthContext";
 
 
 
 const Write = () => {
     
-    const {dispatch} = useJournalContext()
-    const [entry, setEntry] = useState('') 
+    const {dispatch} = useJournalContext() 
+    const {user} = useAuthContext()
+    
+    
+    
+    const [entry, setEntry] = useState('')   
+    const [error, setError] = useState(null)
   
 
     const handleSubmit = async (e) => { 
-        e.preventDefault();
+        e.preventDefault(); 
+
+        if (!user) {
+            setError('You must be logged in')
+            return
+          }
 
         const newEntry = {entry} 
 
@@ -18,12 +29,24 @@ const Write = () => {
             method: 'POST', 
             headers: {"Content-type": "application/json"}, 
             body: JSON.stringify(newEntry), 
+            headers: { 
+                'Content-Type': `application/json`, 
+                'Authorization': `Bearer ${user.token}`
+            }
         }) 
 
         const json = await response.json()
         
-        setEntry('')
-        dispatch({type: 'CREATE_ENTRIES', payload: json})
+        if (!response.ok) { 
+            setError(json.error)
+        }
+        
+        
+        if (response.ok) { 
+            setEntry('')
+            dispatch({type: 'CREATE_ENTRIES', payload: json})
+        }
+ 
 
         console.log(newEntry)
 

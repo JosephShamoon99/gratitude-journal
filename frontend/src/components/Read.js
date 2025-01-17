@@ -1,12 +1,23 @@
-import { useJournalContext } from "../hooks/useJournalContext";
+import { useJournalContext } from "../hooks/useJournalContext"; 
+import { useAuthContext } from "../hooks/useAuthContext";
 
 const Read = ({entry}) => {
     
-    const {dispatch} = useJournalContext()
+    const {dispatch} = useJournalContext() 
+    const {user} =useAuthContext()
     
     const handleDelete = async () => { 
+        
+        if (!user) {
+            return
+          }
+        
+        
         const response = await fetch('/' + entry._id, { 
-            method: 'DELETE'
+            method: 'DELETE', 
+            headers: { 
+                'Authorization': `Bearer ${user.token}`
+            }
         }) 
         const json = await response.json() 
 
