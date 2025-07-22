@@ -11,7 +11,7 @@ export const useLogout = () => {
 
     // dispatch logout action
     dispatch({ type: 'LOGOUT' })
-    dispatchJournal({ type: 'SET_WORKOUTS', payload: null })
+    dispatchJournal({ type: 'SET_ENTRIES', payload: null })
   }
 
   return { logout }
