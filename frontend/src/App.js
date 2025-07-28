@@ -2,7 +2,8 @@ import {BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-do
 import Dashboard from './components/Dashboard';  
 import Login from './components/Login';
 import Signup from './components/Signup'; 
-import Navbar from './components/Navbar'; 
+import Navbar from './components/Navbar';   
+import Home from './components/Home'
 import { useAuthContext } from './hooks/useAuthContext';
 
 
@@ -16,10 +17,10 @@ function App() {
       <Routes>  
 
         
-          
-            <Route exact path = "/" element ={user ? <Dashboard />: <Navigate to="/login" />}></Route>  
-            <Route exact path = "/login" element ={!user ? <Login />: <Navigate to="/" />}></Route>  
-            <Route exact path = "/signup" element ={!user ? <Signup />: <Navigate to="/" /> }></Route> 
+            <Route exact path = "/dashboard" element ={user ? <Dashboard />: <Navigate to="/login" />}></Route>  
+            <Route exact path = "/" element ={!user ? <Home />: <Navigate to="/dashboard" />}></Route>   
+            <Route exact path = "/login" element ={!user ? <Login />: <Navigate to="/dashboard" />}></Route>  
+            <Route exact path = "/signup" element ={!user ? <Signup />: <Navigate to="/dashboard" /> }></Route> 
           
       </Routes>
 

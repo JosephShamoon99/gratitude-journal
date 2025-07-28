@@ -28,7 +28,7 @@ const Read = ({entry}) => {
 
 
     return (  
-        <div> 
+        <div className="mb-3"> 
             <h1>{entry.entry}</h1> 
             <button onClick={handleDelete}>Delete</button>
         </div>
