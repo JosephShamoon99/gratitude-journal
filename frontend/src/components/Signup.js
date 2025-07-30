@@ -40,7 +40,7 @@ const Signup = () => {
           value={password} 
         />
 
-      <button disabled={isLoading}>Sign up</button>
+      <button className='btn btn-outline-primary' disabled={isLoading}>Sign up</button>
       {error && <div className="error">{error}</div>}
     </form> 
 

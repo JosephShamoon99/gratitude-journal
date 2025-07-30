@@ -43,7 +43,7 @@ const Login = () => {
           value={password} 
         />
 
-        <button disabled={isLoading}>Login</button>
+        <button className='btn btn-outline-primary' disabled={isLoading}>Login</button>
         {error && <div className="error">{error}</div>}
     
     

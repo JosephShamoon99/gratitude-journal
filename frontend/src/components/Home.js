@@ -1,7 +1,8 @@
 import img from '../images/background.jpg' 
 import happy from '../images/happywoman.jpg' 
 import sleep from '../images/woman-sleeping.jpg' 
-import family from '../images/family.jpg'
+import family from '../images/family.jpg'  
+import { Link } from 'react-router-dom'
 
 const Home = () => {
     return (  
@@ -18,7 +19,7 @@ const Home = () => {
 
                     <div className='col-md-3'> 
                         <h1>Give Thanks</h1> 
-                        <button>Create A Journal</button>
+                        <Link to='/signup'><button className='btn btn-outline-primary'>Create A Journal</button></Link>
                     </div> 
 
 

@@ -40,7 +40,7 @@ const Dashboard = () => {
     return (  
        <div className="container mt-5"> 
             <div className="row justify-content-center mb-5"> 
-                <div className="col-4">
+                <div className="col-12">
                 <Write /> 
                 </div>
             </div> 
@@ -51,7 +51,7 @@ const Dashboard = () => {
                     <Read entry={entry} key={entry._id} />
                 ))} 
                 </div>
-            
+             
             </div>
        </div> 
     

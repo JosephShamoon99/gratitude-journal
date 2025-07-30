@@ -27,12 +27,12 @@ const Write = () => {
 
         const response = await fetch('/entry', { 
             method: 'POST', 
-            headers: {"Content-type": "application/json"}, 
-            body: JSON.stringify(newEntry), 
             headers: { 
                 'Content-Type': `application/json`, 
                 'Authorization': `Bearer ${user.token}`
-            }
+            },
+            body: JSON.stringify(newEntry), 
+   
         }) 
 
         const json = await response.json()
@@ -57,14 +57,19 @@ const Write = () => {
 
         <form onSubmit={handleSubmit}> 
          
-            <label>I am grateful for:</label> 
-            <input  
-                required
-                type="text" 
-                onChange={(e) => setEntry(e.target.value)} 
-                value = {entry}   
-            /> 
-            <button>Enter</button>
+            <div className="input-group">
+            
+                <span className="input-group-text">I am grateful for:</span> 
+                <input   
+                    className="form-control"
+                    required
+                    type="text" 
+                    onChange={(e) => setEntry(e.target.value)} 
+                    value = {entry}   
+                /> 
+                <button className="btn btn-outline-primary">Enter</button> 
+
+            </div>
             
         </form>
 

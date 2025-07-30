@@ -24,7 +24,7 @@ const Navbar = () => {
                 </button> 
                     
                 <div className="collapse navbar-collapse justify-content-end" id="menu"> 
-                    {user ? <div><button className="me-1" onClick={handleClick}>Logout</button><span className="ms-1">{user.email}</span></div> :  
+                    {user ? <div><button className="btn btn-outline-primary me-1  " onClick={handleClick}>Logout</button><span className="ms-1">{user.email}</span></div> :  
                          
                         <ul className="navbar-nav"> 
                                  <li className="nav-item p-1"> 
