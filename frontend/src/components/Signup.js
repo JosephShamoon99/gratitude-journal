@@ -14,16 +14,16 @@ const Signup = () => {
 
   return (
     
-    <div className="conatiner">
+    <div className="container">
     
     <div className="row justify-content-center mt-5">
     
-    <form className="col-6" onSubmit={handleSubmit}>
+    <form className="col-9 col-md-6 border border-black p-3 rounded" onSubmit={handleSubmit}>
       
       <h3 className="text-center">Sign Up</h3>
       
   
-        <label for='email' className='form-label mb-3'>Email address:</label>
+        <label htmlFor='email' className='form-label mb-3'>Email address:</label>
         <input 
           type="email" 
           className='form-control mb-3'  
@@ -31,7 +31,7 @@ const Signup = () => {
           onChange={(e) => setEmail(e.target.value)} 
           value={email} 
         />
-        <label for='password' className='form-label mb-3'>Password:</label>
+        <label htmlFor='password' className='form-label mb-3'>Password:</label>
         <input 
           type="password"  
           className='form-control mb-3'  

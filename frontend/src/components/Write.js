@@ -59,7 +59,6 @@ const Write = () => {
          
             <div className="input-group">
             
-                <span className="input-group-text">I am grateful for:</span> 
                 <input   
                     className="form-control"
                     required

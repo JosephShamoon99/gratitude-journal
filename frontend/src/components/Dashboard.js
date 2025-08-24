@@ -38,9 +38,9 @@ const Dashboard = () => {
 
 
     return (  
-       <div className="container mt-5"> 
-            <div className="row justify-content-center mb-5"> 
-                <div className="col-12">
+       <div className="container"> 
+            <div className="row justify-content-center mt-5 mb-5"> 
+                <div className="col-lg-6">
                 <Write /> 
                 </div>
             </div> 

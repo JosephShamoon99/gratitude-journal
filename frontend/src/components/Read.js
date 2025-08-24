@@ -28,9 +28,16 @@ const Read = ({entry}) => {
 
 
     return (  
-        <div className="mb-5 row text-center"> 
-            <h1>{entry.entry}</h1> 
-            <button className='btn btn-outline-danger ' onClick={handleDelete}>DELETE</button>
+        <div className="container mb-5 text-center"> 
+            <div className="row">  
+               <h1>{entry.entry}</h1> 
+            </div>
+
+            <div className="row justify-content-evenly mt-3"> 
+                <button className='btn btn-outline-primary col-md-5' >EDIT</button> 
+                <button className='btn btn-outline-danger  col-md-5' onClick={handleDelete}>DELETE</button> 
+            </div>
+
         </div>
      );
 }
