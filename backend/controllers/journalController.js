@@ -67,6 +67,7 @@ const deleteEntry = async (req, res) => {
 
 const updateEntry = async (req, res) => { 
     const {id} = req.params 
+    
 
 
     if(!mongoose.Types.ObjectId.isValid(id)) { 
@@ -79,7 +80,7 @@ const updateEntry = async (req, res) => {
         return res.json({error: 'no such entry'})
     }  
 
-    res.status(200).json(entry)
+    res.status(200).json(entry) 
 
 }
 

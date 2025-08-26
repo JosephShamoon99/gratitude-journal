@@ -47,8 +47,8 @@ const Dashboard = () => {
             
             <div className="row justify-content-center"> 
                 <div className="col-4">
-                {entries && entries.map(entry => ( 
-                    <Read entry={entry} key={entry._id} />
+                {entries && entries.map(card => ( 
+                    <Read card={card} key={card._id} />
                 ))} 
                 </div>
              
