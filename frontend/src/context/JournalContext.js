@@ -11,10 +11,14 @@ export const entriesReducer = (state, action) => {
     case 'CREATE_ENTRIES':
       return { 
         entries: [action.payload, ...state.entries] 
-      }  
+      }   
+    case 'UPDATE_ENTRIES': 
+      return { 
+        entries: state.entries.map(e => (e._id === action.payload._id ? action.payload : e))
+      }
     case 'DELETE_ENTRIES': 
       return { 
-        entries: state.entries.filter((w) => w._id !== action.payload._id)
+        entries: state.entries.filter((e) => e._id !== action.payload._id)
       }
     default:
       return state

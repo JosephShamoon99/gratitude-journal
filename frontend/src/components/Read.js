@@ -8,8 +8,10 @@ const Read = ({card}) => {
     const {user} =useAuthContext() 
 
     const [entry, setEntry] = useState('')   
-    const [error, setError] = useState(null)
+    const [error, setError] = useState(null) 
     
+    
+                                        
     const handleDelete = async () => { 
         
         if (!user) {
@@ -26,7 +28,8 @@ const Read = ({card}) => {
         const json = await response.json() 
 
         if(response.ok) { 
-            dispatch({type: 'DELETE_ENTRIES', payload: json})
+            dispatch({type: 'DELETE_ENTRIES', payload: json}) 
+            console.log(card._id)
         }
     }  
 
@@ -57,58 +60,56 @@ const Read = ({card}) => {
             console.log(error)
         }  
 
-        if (response.ok) { 
-            setEntry('') 
-            console.log(json.entry) 
-            console.log(newEntry)
+        if (response.ok) {  
+            dispatch({type: 'UPDATE_ENTRIES', payload: json}) 
+            console.log(json) 
+            console.log(newEntry) 
+            console.log(card._id)
         }
 
-    }
+    } 
+
+
 
 
     return (  
         <div className="container mb-5 text-center"> 
             <div className="row">  
-               <h1>{card.entry}</h1>  
+               <h1>{card.entry}</h1>   
             </div>
 
+            <div className="row col-12">
+            <form onSubmit={handleUpdate} className="col-12"> 
+         
+                    <div className="input-group">
+                    
+                        <input   
+                            className="form-control"
+                            required
+                            type="text"  
+                            placeholder="Edit Entry Here"
+                            onChange={(e) => setEntry(e.target.value)} 
+                            value = {entry}    
+                            
+                        /> 
+                        <button className="btn btn-outline-primary">Edit</button>  
+                
+
+                    </div>
+                            
+            </form>  
+            </div>
+            
+            
+            
             <div className="row justify-content-evenly mt-3"> 
-                <button className='btn btn-outline-primary mb-3 col-md-5' data-bs-toggle="modal" data-bs-target="#updateModal" >EDIT</button> 
+
                 <button className='btn btn-outline-danger  mb-3 col-md-5' onClick={handleDelete}>DELETE</button> 
             </div> 
 
-            <div id="updateModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-                <div className="modal-dialog">
-                    <div className="modal-content">
-                    <div className="modal-header">
-                        <h1 className="modal-title fs-5" id="exampleModalLabel">Edit Entry</h1>
-                        <button type="button" className="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    </div>
-                    <div className="modal-body">
-                        <form onSubmit={handleUpdate}> 
-         
-                            <div className="input-group">
-                            
-                                <input   
-                                    className="form-control"
-                                    required
-                                    type="text" 
-                                    onChange={(e) => setEntry(e.target.value)} 
-                                    value = {entry}   
-                                /> 
-                                <button className="btn btn-outline-primary">Enter</button> 
-
-                            </div>
-                            
-                        </form>
-                    </div>
-                    <div className="modal-footer">
-                        <button type="button" className="btn btn-outline-danger" data-bs-dismiss="modal">Close</button>
-                    </div>
-                    </div>
-                </div>
-            </div>
-
+            
+      
+            
 
         </div>
      );

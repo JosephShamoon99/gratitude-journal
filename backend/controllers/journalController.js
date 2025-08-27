@@ -74,13 +74,17 @@ const updateEntry = async (req, res) => {
         return res.status(400).json({error: 'no such URL'})
     }  
 
-    const entry = await journal.findByIdAndUpdate({_id: id}, {...req.body}) 
+    const entry = await journal.findByIdAndUpdate({_id: id}, {...req.body})   
+    const newEntry = await journal.findById(id) 
+
 
     if(!entry) { 
         return res.json({error: 'no such entry'})
     }  
 
-    res.status(200).json(entry) 
+    res.status(200).json(newEntry)  
+
+    console.log(newEntry)
 
 }
 
