@@ -38,7 +38,8 @@ const Write = () => {
         const json = await response.json()
         
         if (!response.ok) { 
-            setError(json.error)
+            setError(json.error) 
+            console.log(error)
         }
         
         

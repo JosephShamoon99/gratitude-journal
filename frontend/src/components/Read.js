@@ -1,6 +1,7 @@
 import { useJournalContext } from "../hooks/useJournalContext"; 
 import { useAuthContext } from "../hooks/useAuthContext";  
-import { useState } from "react"; 
+import { useState } from "react";  
+
 
 const Read = ({card}) => {
     
@@ -9,6 +10,8 @@ const Read = ({card}) => {
 
     const [entry, setEntry] = useState('')   
     const [error, setError] = useState(null) 
+  
+  
     
     
                                         
@@ -33,7 +36,7 @@ const Read = ({card}) => {
         }
     }  
 
-    const handleUpdate = async (e) => {  
+    const handleUpdate = async (e, id) => {  
         e.preventDefault();  
         
         if (!user) {
@@ -61,54 +64,57 @@ const Read = ({card}) => {
         }  
 
         if (response.ok) {  
-            dispatch({type: 'UPDATE_ENTRIES', payload: json}) 
+            dispatch({type: 'UPDATE_ENTRIES', payload: json})  
+            setEntry('')
             console.log(json) 
             console.log(newEntry) 
-            console.log(card._id)
+            console.log(card._id) 
         }
 
-    } 
+    }  
+
+    
 
 
 
 
     return (  
         <div className="container mb-5 text-center"> 
-            <div className="row">  
-               <h1>{card.entry}</h1>   
+        
+        
+            <div className="row mb-3 justify-content-center">  
+               <h1>{card.entry}</h1>    
             </div>
-
-            <div className="row col-12">
-            <form onSubmit={handleUpdate} className="col-12"> 
-         
-                    <div className="input-group">
-                    
-                        <input   
-                            className="form-control"
-                            required
-                            type="text"  
-                            placeholder="Edit Entry Here"
-                            onChange={(e) => setEntry(e.target.value)} 
-                            value = {entry}    
-                            
-                        /> 
-                        <button className="btn btn-outline-primary">Edit</button>  
+            
+            
+            <form onSubmit={handleUpdate} className="row"> 
+                        
+            
                 
-
-                    </div>
+                    <input    
+                        className="form-control"
+                        required
+                        type="text"   
+                        onChange={(e) => setEntry(e.target.value)} 
+                        value = {entry}    
+                        
+                    />  
+                    
+               <button className="btn btn-outline-primary mt-3 col-md-4">EDIT</button>
+    
                             
             </form>  
+            
+
+ 
+            <div className="row justify-content-start mt-3">  
+             
+                <button className='btn btn-outline-danger col-md-4' onClick={handleDelete}>ERASE</button> 
             </div>
-            
-            
-            
-            <div className="row justify-content-evenly mt-3"> 
-
-                <button className='btn btn-outline-danger  mb-3 col-md-5' onClick={handleDelete}>DELETE</button> 
-            </div> 
 
             
-      
+
+           
             
 
         </div>
