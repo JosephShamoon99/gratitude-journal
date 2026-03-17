@@ -87,7 +87,7 @@ const Read = ({card}) => {
             </div>
             
             
-            <form onSubmit={handleUpdate} className="row"> 
+            <form className="row"> 
                         
             
                 
@@ -99,18 +99,17 @@ const Read = ({card}) => {
                         value = {entry}    
                         
                     />  
-                    
-               <button className="btn btn-outline-primary mt-3 col-md-4">EDIT</button>
-    
-                            
+                             
             </form>  
+
+             <div className="row justify-content-center mt-3">  
+                    <button className="btn btn-outline-primary m-2 col-md-4"onClick={handleUpdate} >EDIT</button>
+                    <button className='btn btn-outline-danger m-2 col-md-4' onClick={handleDelete}>ERASE</button> 
+            </div>
             
 
  
-            <div className="row justify-content-start mt-3">  
-             
-                <button className='btn btn-outline-danger col-md-4' onClick={handleDelete}>ERASE</button> 
-            </div>
+            
 
             
 
